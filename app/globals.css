@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Skill files hold sample class names that would end up in the site CSS. */
+@source not "../.claude";
 
 @theme {
   --color-ivory: #fbf6ec;

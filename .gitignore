@@ -49,6 +49,8 @@ next-env.d.ts
 # Claude Code: share the skills, keep personal settings local
 /.claude/settings.local.json
 /.claude/worktrees/
+# 22 MB program; the impeccable launcher downloads it on first run
+/.claude/skills/impeccable/scripts/bin/
 
 # Windows
 Thumbs.db

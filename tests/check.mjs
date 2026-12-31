@@ -72,6 +72,30 @@ const tests = {
       await page.waitForFunction((n) => { const a = document.querySelector("audio"); return a.src.includes(n) && !a.paused && a.currentTime > 0.2; }, name, { timeout: 8000 });
     }
   }),
+  "without the cover, the first tap or key starts the music, and a pause stays": async () => {
+    const plays = (page) => page.waitForFunction(() => { const a = document.querySelector("audio"); return !a.paused && a.currentTime > 0.3; }, null, { timeout: 8000 });
+    const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
+    const button = (page) => page.getByRole("button", { name: "Play music" });
+    const starts = [
+      [{}, (page) => page.locator("h1").click()],
+      [phone, (page) => page.locator("h1").tap()],
+      [{}, (page) => page.keyboard.press("Tab")],
+      [phone, (page) => button(page).tap()], // the button must not start and then pause
+      [{}, async (page) => { await button(page).focus(); await page.keyboard.press("Enter"); }],
+    ];
+    await Promise.all(starts.map(([options, start]) => visit("details", options, async (page) => {
+      await page.waitForTimeout(1000);
+      assert(await page.locator("audio").evaluate((a) => a.paused), "the browser blocks sound before a tap");
+      await start(page);
+      await plays(page);
+      await page.getByRole("button", { name: "Pause music" }).click();
+      await page.locator("h1").click();
+      await page.getByRole("link", { name: "Back to invitation" }).click();
+      await at(page, "/invite");
+      await page.waitForTimeout(500);
+      assert(await page.locator("audio").evaluate((a) => a.paused), "still paused");
+    })));
+  },
   "turning the screen keeps the 3D cover": () => visit("", {}, async (page) => {
     await has3D(page);
     for (const [width, height] of [[390, 844], [844, 390]]) {

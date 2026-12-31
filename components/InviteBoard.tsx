@@ -6,7 +6,7 @@ import { getImageProps } from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode, useLayoutEffect, useRef, useState } from "react";
-import { Art, Butterfly, Icon } from "@/components/art";
+import { Art, Butterfly } from "@/components/art";
 import { PERSPECTIVE } from "@/components/perspective";
 import { SceneLayer } from "@/components/SceneLayer";
 import { Photo } from "@/components/ui";
@@ -153,7 +153,6 @@ export function InviteBoard() {
 
   // PNG paper. It steps back when the 3D paper is on the screen.
   const paper = `w-full transition-opacity duration-500 ${show3D ? "opacity-0" : "drop-shadow-[0_8px_10px_rgb(91_70_50/0.28)]"}`;
-  const go = <span className="grid size-[15cqw] min-h-8 min-w-8 place-items-center rounded-full bg-olive text-ivory"><Icon name="arrow" className="size-[60%]" /></span>;
   const label = "absolute inset-x-0 flex flex-col items-center text-center text-olive leading-none";
 
   return (
@@ -182,25 +181,24 @@ export function InviteBoard() {
 
         {card("entourage", <>
           <Art id="stationery/ticket" eager sizes="(orientation: portrait) 46vw, 24vw" className={paper} />
-          <span className={`${label} top-[43%] gap-[3cqw]`}><span className="text-[15.5cqw] font-semibold italic">Entourage</span><span className="contents *:size-[13cqw]">{go}</span></span>
+          <span className={`${label} top-[43%]`}><span className="text-[15.5cqw] font-semibold italic">Entourage</span></span>
         </>, "/entourage", "Entourage: the people who stand with us")}
 
         {card("rsvp", <>
           <Art id="stationery/rsvp" eager sizes="(orientation: portrait) 36vw, 18vw" className={paper} />
           <span className={`${label} top-[37%] text-[23cqw] font-semibold`}>RSVP</span>
-          <span className={`${label} bottom-[4.5%]`}>{go}</span>
         </>, rsvpUrl, "RSVP (opens the form in a new tab)")}
 
         {card("details", <>
           <Art id="stationery/tag" eager sizes="(orientation: portrait) 42vw, 20vw" className={paper} />
-          <span className={`${label} top-[51%] gap-[5cqw]`}><span className="text-[19cqw] font-semibold italic">Details</span>{go}</span>
+          <span className={`${label} top-[51%]`}><span className="text-[19cqw] font-semibold italic">Details</span></span>
         </>, "/details", "Details: venue, dress code, timeline and questions")}
 
         {card("gallery", <>
           <span className="block aspect-[1.32]" />
           <span className="absolute left-[73%] top-1/2 block w-1/2 @container" style={{ transform: "translate(-50%,-46%) rotate(5deg)" }}><Instant src={second.src} hidden={show3D} /></span>
           <span className="absolute left-[29%] top-1/2 block w-[56%] @container" style={{ transform: "translate(-50%,-52.5%) rotate(-7deg)" }}><Instant src={first.src} hidden={show3D} /></span>
-          <span className={`${label} top-[81.5%] gap-[1.5cqw]`}><span className="text-[8.8cqw] font-semibold italic">Pre-Nup Photos</span><span className="contents *:size-[10cqw]">{go}</span></span>
+          <span className={`${label} top-[81.5%]`}><span className="text-[8.8cqw] font-semibold italic">Pre-Nup Photos</span></span>
         </>, "/gallery", "Pre-nup photos")}
 
         {!show3D && <>

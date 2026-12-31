@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party skills, not site code.
+    ".claude/skills/{impeccable,hyperframes*,design-taste-frontend}/**",
   ]),
 ]);
 
