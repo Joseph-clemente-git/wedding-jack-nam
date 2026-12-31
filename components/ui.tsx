@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Art, Corners, Icon } from "./art";
@@ -39,9 +39,9 @@ export function Divider({ className = "" }: { className?: string }) {
   );
 }
 
-/** A photo that fills its parent. */
-export function Photo({ src, alt = "", sizes, focus = "50% 40%", eager, className = "" }: { src: string; alt?: string; sizes: string; focus?: string; eager?: boolean; className?: string }) {
-  return <Image src={src} alt={alt} fill sizes={sizes} loading={eager ? "eager" : "lazy"} className={`object-cover ${className}`} style={{ objectPosition: focus }} />;
+/** A photo that fills its parent. An imported photo shows a blurred preview while it loads. */
+export function Photo({ src, alt = "", sizes, focus = "50% 40%", eager, className = "" }: { src: string | StaticImageData; alt?: string; sizes: string; focus?: string; eager?: boolean; className?: string }) {
+  return <Image src={src} placeholder={typeof src === "string" ? "empty" : "blur"} alt={alt} fill sizes={sizes} loading={eager ? "eager" : "lazy"} className={`object-cover ${className}`} style={{ objectPosition: focus }} />;
 }
 
 export function BackLink({ className = "" }: { className?: string }) {

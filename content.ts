@@ -93,7 +93,8 @@ export const venue = {
   name: "The Bellavista Hotel",
   address: "Lapu-Lapu City",
   art: "venues/pavilion",
-  map: "https://www.google.com/maps/search/?api=1&query=10.321669383744268,123.9677468675058",
+  // Opens directions from where the guest is. The numbers are the latitude and longitude of the venue.
+  map: "https://www.google.com/maps/dir/?api=1&destination=10.321669383744268,123.9677468675058",
 };
 // To change the color of a suit, edit it here. `wear` is the text and `outfit` is the painting.
 // To change the color of a suit, edit it here. `wear` is the text, `outfit` is the painting, and `color` is the circle in the row of wedding colors.

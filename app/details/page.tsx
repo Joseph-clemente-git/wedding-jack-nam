@@ -47,7 +47,7 @@ function Venue() {
           <p className="caps mt-6 text-lg font-semibold text-olive">{venue.label}</p>
           <h2 className="mt-2 text-[1.75rem] font-semibold italic leading-tight text-olive sm:text-4xl">{venue.name}</h2>
           <p className="mb-7 mt-1 text-xl">{venue.address}</p>
-          <a href={venue.map} target="_blank" rel="noreferrer" aria-label={`View map for ${venue.name}`} className={pill}><Icon name="pin" />View map</a>
+          <a href={venue.map} target="_blank" rel="noreferrer" aria-label={`Get directions to ${venue.name}`} className={pill}><Icon name="pin" />Get directions</a>
         </article>
         <MusicPlayer className="mt-20" />
       </div>

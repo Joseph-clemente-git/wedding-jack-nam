@@ -1,0 +1,11 @@
+import { chromium } from "playwright";
+const D = process.argv[2], b = await chromium.launch({ channel: "chrome" });
+const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, locale: "en-US" })).newPage();
+await p.goto("http://127.0.0.1:3210/details");
+const a = p.getByRole("link", { name: /^Get directions/ }); await a.scrollIntoViewIfNeeded(); await p.waitForTimeout(1200);
+await p.screenshot({ path: `${D}/directions-button.png` });
+const href = await a.getAttribute("href"); console.log(href);
+const g = await (await b.newContext({ viewport: { width: 1100, height: 700 }, locale: "en-US" })).newPage();
+await g.goto(href, { waitUntil: "domcontentloaded", timeout: 30000 }); await g.waitForTimeout(6000);
+console.log(g.url()); await g.screenshot({ path: `${D}/directions-google.png` });
+process.exit(0);

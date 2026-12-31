@@ -171,7 +171,7 @@ const tests = {
       assert.equal(await rsvp.getAttribute("target"), "_blank");
     });
     await visit("details", {}, async (page) => {
-      const maps = await page.getByRole("link", { name: /^View map/ }).evaluateAll((a) => a.map((x) => x.href));
+      const maps = await page.getByRole("link", { name: /^Get directions/ }).evaluateAll((a) => a.map((x) => x.href));
       assert.equal(maps.length, 1);
       assert(maps.every((m) => m.startsWith("https://")));
     });
@@ -192,6 +192,21 @@ const tests = {
     await page.waitForTimeout(500);
     assert.equal(await page.locator("details[open]").count(), 1);
     assert(await page.getByText(/specified number of seats/).isVisible());
+  }),
+  "gallery: far photos wait for the scroll, and each photo has a blurred preview until it loads": () => visit("", { viewport: { width: 390, height: 844 } }, async (page) => {
+    let release;
+    const held = new Promise((done) => { release = done; });
+    const asked = new Set();
+    await page.route(/_next\/image.*IMG_/, async (route) => { asked.add(new URL(route.request().url()).searchParams.get("url")); await held; await route.continue(); });
+    await page.goto(`${url}/gallery`, { waitUntil: "domcontentloaded" });
+    const thumbs = page.locator("li button > span:first-child img"), total = await thumbs.count();
+    const blurred = () => thumbs.evaluateAll((els) => els.filter((el) => el.style.backgroundImage.includes("feGaussianBlur")).length);
+    await page.waitForTimeout(1500);
+    assert(asked.size > 0 && asked.size < total, `${asked.size} of ${total} photos asked for before a scroll`);
+    assert.equal(await blurred(), total, "every photo has a blurred preview");
+    release();
+    for (let i = 0; i < total; i++) await thumbs.nth(i).scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll("li button > span:first-child img")].every((el) => el.naturalWidth && !el.style.backgroundImage), null, { timeout: 15000 });
   }),
   "gallery: keys, buttons, Escape, focus returns": () => visit("gallery", {}, async (page) => {
     await page.waitForTimeout(800);

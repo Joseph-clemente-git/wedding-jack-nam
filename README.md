@@ -28,7 +28,7 @@ Edit `content.ts`. Everything a guest reads about your day is in that file. Chan
 | Address of the live site | `siteUrl`. Link previews in chats need it. It can stay empty on Vercel |
 | RSVP form link | `rsvpUrl`. It is a placeholder now |
 | Songs | `music`. The files are in `public/music/`. One starts when a guest opens the invitation, and the order is random for each visit |
-| Venue and map link | `venue` |
+| Venue and directions link | `venue` |
 | Dress code | `dressCode`, `dressCodeNote`, `palette`. The suits of the Best Man and the Groomsmen are in `bestMan` and `groomsmen`, just above |
 | Entourage | `entourage`. The names are placeholders. Long names wrap |
 

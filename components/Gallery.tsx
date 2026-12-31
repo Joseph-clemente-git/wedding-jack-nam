@@ -1,12 +1,13 @@
 "use client";
 
 import gsap from "gsap";
+import type { StaticImageData } from "next/image";
 import { type KeyboardEvent, useCallback, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Art, Icon } from "@/components/art";
 import { Photo } from "@/components/ui";
 
-type Shot = { src: string; alt: string; focus: string; verse: string; ref: string };
+type Shot = { src: StaticImageData; alt: string; focus: string; verse: string; ref: string };
 
 // One set of keepsakes per photo, repeated when there are more than six.
 const keepsakes = [
@@ -56,9 +57,9 @@ export function Gallery({ shots }: { shots: Shot[] }) {
     const small = smallPhoto(i), large = strip.current!.children[i].querySelector("img")!;
     held.current = small;
     small.style.visibility = "hidden";
-    // On a slow connection one of the two files can still be missing. The other one stands in for it.
-    if (!large.naturalWidth) large.style.background = `url("${small.currentSrc}") center / contain no-repeat`;
-    if (!small.naturalWidth) small.style.background = `url("${large.currentSrc}") ${shots[i].focus} / cover no-repeat`;
+    // On a slow connection one of the two files can still be missing. The other one stands in for it. With both missing, the blurred previews stay.
+    if (!large.naturalWidth && small.naturalWidth) large.style.background = `url("${small.currentSrc}") center / contain no-repeat`;
+    if (!small.naturalWidth && large.naturalWidth) small.style.background = `url("${large.currentSrc}") ${shots[i].focus} / cover no-repeat`;
 
     const a = small.getBoundingClientRect(), b = large.parentElement!.getBoundingClientRect();
     const { naturalWidth: W, naturalHeight: H } = [small, large].find((img) => img.naturalWidth) ?? { naturalWidth: 4, naturalHeight: 3 };
@@ -153,7 +154,7 @@ export function Gallery({ shots }: { shots: Shot[] }) {
           {shots.map((shot, i) => (
             <figure key={i} className="flex h-full w-full shrink-0 snap-center snap-always flex-col items-center justify-center gap-5 px-4 pb-26 pt-20 sm:px-24 [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:pb-22 [@media(max-height:500px)]:pt-4" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
               {/* The dialog is always in the page, so load the large files only when it is open. */}
-              <span className="relative min-h-0 w-full max-w-5xl flex-1">{open && Math.abs(i - current) < 2 ? <Photo src={shot.src} alt={shot.alt} sizes="100vw" eager className="object-contain! drop-shadow-xl" /> : null}</span>
+              <span className="relative min-h-0 w-full max-w-5xl flex-1">{open && Math.abs(i - current) < 2 ? <Photo src={shot.src} alt={shot.alt} sizes="100vw" eager className="bg-contain! object-contain! drop-shadow-xl" /> : null}</span>
               <figcaption className="text-balance text-center text-[clamp(1.25rem,5.6vw,1.5rem)] leading-snug opacity-[var(--words,1)]"><q className="italic">{shot.verse}</q> <cite className="mt-1 block text-lg leading-snug not-italic">{shot.ref}</cite></figcaption>
             </figure>
           ))}
