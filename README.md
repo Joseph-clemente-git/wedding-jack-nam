@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jack & Nam: wedding invitation
 
-## Getting Started
+A paper invitation for the browser. The guest opens a 3D envelope, then finds the cards, the details, the entourage and the photos.
 
-First, run the development server:
+Built with Next.js, React Three Fiber, GSAP and Tailwind. The 3D models come from Blender.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev                          # work on the site
+npm run build && npx next start -p 3210   # the real site, for checks
+npm run check                        # browser checks against port 3210
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run check` needs a browser. Run `npx playwright install chromium` once, or use your own Chrome: `node tests/check.mjs --channel chrome`. Add `--shots some-folder` to save a screenshot of every page at seven sizes.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Change the words, names, dates and links
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit `content.ts`. Everything a guest reads about your day is in that file. Change these before you share the site:
 
-## Learn More
+| Item | Where in `content.ts` |
+|---|---|
+| Names, hashtag | `couple` |
+| Date and time (six fields, keep them in agreement) | `date` |
+| RSVP form link | `rsvpUrl`. It is a placeholder now |
+| Songs | `music`. The files are in `public/music/`. The first one starts when a guest opens the invitation |
+| Venue and map link | `venue` |
+| Entourage | `entourage`. The names are placeholders. Long names wrap |
 
-To learn more about Next.js, take a look at the following resources:
+Section headings and button text are in the page files in `app/`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Change the photos
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The photos are from the pre-nup shoot, saved at 2400 px. To change one:
 
-## Deploy on Vercel
+1. Put your photos in `public/photos/`. JPG, PNG and WebP work. Large files are fine: the site makes small versions for phones.
+2. In `content.ts`, change the paths in `photos`, for example `cover: "/photos/garden.jpg"`.
+3. For `gallery` photos, write an `alt` text that says what the photo shows. Guests who use a screen reader hear it.
+4. Look at each page. If a crop cuts off a face, move the focus point. `focus: "50% 25%"` means 50% from the left and 25% from the top. Gallery photos have `focus` in `content.ts`. For the other photos it is on the `<Photo>` tag in the page file.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Photo | Best shape | Where it shows |
+|---|---|---|
+| `cover` | Upright, faces near the top | Phone cover, behind the envelope |
+| `envelope` | Upright | Large photo on the invitation |
+| `details`, `footer` | Wide, couple on the right | Behind white text |
+| `entourage` | Wide, couple on the right | Behind white text |
+| `dressCode`, `timeline` | Wide | Phones only |
+| `faq`, `party` | Any, faces near the middle | Oval and round frames |
+| `gallery` | Any, as many as you like | Gallery. The first two also show on the invitation |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## How it works
+
+```
+content.ts            words, names, links, photo paths
+app/                  one folder for each page
+components/
+  art.tsx             <Art id="florals/divider">: one painting from the kit
+  ui.tsx              section, heading, divider, photo
+  Music.tsx           the songs and the pause button
+  Motion.tsx          reveal, parallax and timeline drawing on scroll
+  SceneLayer.tsx      loads 3D after the page, stops it off screen, keeps the paintings if 3D fails
+  InviteBoard.tsx     the cards on the invitation
+  Gallery.tsx         scrapbook and photo viewer
+  pose.ts             the state of the envelope, as numbers from 0 to 1
+  three/              everything that imports three.js. Loaded only when needed
+public/watercolor/    the original paintings and manifest.json. Do not edit
+public/derived/       small textures made from the paintings
+public/models/        the 3D models
+tests/check.mjs       browser checks
+```
+
+- **HTML does the work, 3D is decoration.** Text, links and buttons are normal HTML. The canvas sits behind them and takes no input.
+- **One 3D unit is one CSS pixel.** HTML elements jack the places, and the 3D objects go there. The two stay aligned on every screen size.
+- **GSAP moves plain numbers and the scenes read them.** To change the opening, edit the timeline in `app/page.tsx`.
+- **Speed.** The idle scene draws at 30 frames per second. Call `keepBusy()` from `three/stage.tsx` while something moves on purpose, and it draws on every screen frame.
+- **No 3D** with reduced motion or without WebGL. The painted envelope takes its place.
+
+The site needs a host that runs Next.js, because the server makes the small photos. A static export does not do that.
+
+For the models and paintings, read [../docs/assets.md](../docs/assets.md). For test results, read [../docs/report.md](../docs/report.md).

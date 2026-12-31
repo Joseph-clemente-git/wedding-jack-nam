@@ -39,3 +39,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# browser checks and screenshots
+/.playwright-mcp/
+/playwright-report/
+/test-results/
+/shots/
+
+# Claude Code: share the skills, keep personal settings local
+/.claude/settings.local.json
+/.claude/worktrees/
+
+# Windows
+Thumbs.db
+Desktop.ini

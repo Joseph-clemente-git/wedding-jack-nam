@@ -1,0 +1,632 @@
+[
+  {
+    "id": "paper/ivory",
+    "src": "/watercolor/paper/ivory.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1776702,
+    "transparent": false,
+    "reference": "01-cover"
+  },
+  {
+    "id": "envelopes/closed",
+    "src": "/watercolor/envelopes/closed.png",
+    "width": 710,
+    "height": 429,
+    "bytes": 663799,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "envelopes/open",
+    "src": "/watercolor/envelopes/open.png",
+    "width": 735,
+    "height": 714,
+    "bytes": 1326883,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "botanicals/cosmos-pink",
+    "src": "/watercolor/botanicals/cosmos-pink.png",
+    "width": 373,
+    "height": 332,
+    "bytes": 247968,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "botanicals/sweet-pea",
+    "src": "/watercolor/botanicals/sweet-pea.png",
+    "width": 362,
+    "height": 376,
+    "bytes": 192444,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "botanicals/forget-me-not",
+    "src": "/watercolor/botanicals/forget-me-not.png",
+    "width": 352,
+    "height": 342,
+    "bytes": 174743,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "botanicals/cosmos-cream",
+    "src": "/watercolor/botanicals/cosmos-cream.png",
+    "width": 362,
+    "height": 337,
+    "bytes": 222984,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "botanicals/leaf-sprig",
+    "src": "/watercolor/botanicals/leaf-sprig.png",
+    "width": 365,
+    "height": 353,
+    "bytes": 130225,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "botanicals/butterfly",
+    "src": "/watercolor/botanicals/butterfly.png",
+    "width": 301,
+    "height": 285,
+    "bytes": 131350,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "botanicals/cosmos-peach",
+    "src": "/watercolor/botanicals/cosmos-peach.png",
+    "width": 364,
+    "height": 337,
+    "bytes": 238425,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "botanicals/lilac-blossom",
+    "src": "/watercolor/botanicals/lilac-blossom.png",
+    "width": 381,
+    "height": 379,
+    "bytes": 223040,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "botanicals/bud",
+    "src": "/watercolor/botanicals/bud.png",
+    "width": 294,
+    "height": 330,
+    "bytes": 109459,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "corners/top-left",
+    "src": "/watercolor/corners/top-left.png",
+    "width": 540,
+    "height": 533,
+    "bytes": 357950,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "corners/top-right",
+    "src": "/watercolor/corners/top-right.png",
+    "width": 552,
+    "height": 532,
+    "bytes": 323452,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "corners/bottom-left",
+    "src": "/watercolor/corners/bottom-left.png",
+    "width": 481,
+    "height": 508,
+    "bytes": 295770,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "corners/bottom-right",
+    "src": "/watercolor/corners/bottom-right.png",
+    "width": 644,
+    "height": 558,
+    "bytes": 492783,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "stationery/date",
+    "src": "/watercolor/stationery/date.png",
+    "width": 456,
+    "height": 552,
+    "bytes": 516466,
+    "transparent": true,
+    "reference": "02-invite"
+  },
+  {
+    "id": "stationery/ticket",
+    "src": "/watercolor/stationery/ticket.png",
+    "width": 558,
+    "height": 378,
+    "bytes": 420579,
+    "transparent": true,
+    "reference": "02-invite"
+  },
+  {
+    "id": "stationery/rsvp",
+    "src": "/watercolor/stationery/rsvp.png",
+    "width": 445,
+    "height": 556,
+    "bytes": 548722,
+    "transparent": true,
+    "reference": "02-invite"
+  },
+  {
+    "id": "stationery/tag",
+    "src": "/watercolor/stationery/tag.png",
+    "width": 484,
+    "height": 567,
+    "bytes": 481275,
+    "transparent": true,
+    "reference": "02-invite"
+  },
+  {
+    "id": "keepsakes/heart-seal",
+    "src": "/watercolor/keepsakes/heart-seal.png",
+    "width": 315,
+    "height": 317,
+    "bytes": 215094,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "keepsakes/bow",
+    "src": "/watercolor/keepsakes/bow.png",
+    "width": 374,
+    "height": 330,
+    "bytes": 207179,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "keepsakes/clip",
+    "src": "/watercolor/keepsakes/clip.png",
+    "width": 123,
+    "height": 354,
+    "bytes": 68066,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "keepsakes/tape",
+    "src": "/watercolor/keepsakes/tape.png",
+    "width": 359,
+    "height": 143,
+    "bytes": 106670,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "keepsakes/twine",
+    "src": "/watercolor/keepsakes/twine.png",
+    "width": 363,
+    "height": 281,
+    "bytes": 120033,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "keepsakes/stamp",
+    "src": "/watercolor/keepsakes/stamp.png",
+    "width": 300,
+    "height": 324,
+    "bytes": 240865,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "keepsakes/ribbon",
+    "src": "/watercolor/keepsakes/ribbon.png",
+    "width": 350,
+    "height": 312,
+    "bytes": 192352,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "keepsakes/leaf-bullet",
+    "src": "/watercolor/keepsakes/leaf-bullet.png",
+    "width": 348,
+    "height": 335,
+    "bytes": 116050,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "keepsakes/butterfly-flight",
+    "src": "/watercolor/keepsakes/butterfly-flight.png",
+    "width": 357,
+    "height": 238,
+    "bytes": 180961,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "schedule/church",
+    "src": "/watercolor/schedule/church.png",
+    "width": 366,
+    "height": 282,
+    "bytes": 180595,
+    "transparent": true,
+    "reference": "05-timeline"
+  },
+  {
+    "id": "schedule/rings",
+    "src": "/watercolor/schedule/rings.png",
+    "width": 360,
+    "height": 194,
+    "bytes": 137644,
+    "transparent": true,
+    "reference": "05-timeline"
+  },
+  {
+    "id": "schedule/camera",
+    "src": "/watercolor/schedule/camera.png",
+    "width": 395,
+    "height": 209,
+    "bytes": 181502,
+    "transparent": true,
+    "reference": "05-timeline"
+  },
+  {
+    "id": "schedule/glass",
+    "src": "/watercolor/schedule/glass.png",
+    "width": 328,
+    "height": 308,
+    "bytes": 148963,
+    "transparent": true,
+    "reference": "05-timeline"
+  },
+  {
+    "id": "schedule/cake",
+    "src": "/watercolor/schedule/cake.png",
+    "width": 342,
+    "height": 311,
+    "bytes": 199470,
+    "transparent": true,
+    "reference": "05-timeline"
+  },
+  {
+    "id": "schedule/car",
+    "src": "/watercolor/schedule/car.png",
+    "width": 405,
+    "height": 227,
+    "bytes": 198605,
+    "transparent": true,
+    "reference": "05-timeline"
+  },
+  {
+    "id": "schedule/clock",
+    "src": "/watercolor/schedule/clock.png",
+    "width": 296,
+    "height": 327,
+    "bytes": 193458,
+    "transparent": true,
+    "reference": "05-timeline"
+  },
+  {
+    "id": "schedule/phone-off",
+    "src": "/watercolor/schedule/phone-off.png",
+    "width": 320,
+    "height": 324,
+    "bytes": 190477,
+    "transparent": true,
+    "reference": "05-timeline"
+  },
+  {
+    "id": "schedule/heart",
+    "src": "/watercolor/schedule/heart.png",
+    "width": 366,
+    "height": 318,
+    "bytes": 210994,
+    "transparent": true,
+    "reference": "05-timeline"
+  },
+  {
+    "id": "ceremony/candle",
+    "src": "/watercolor/ceremony/candle.png",
+    "width": 345,
+    "height": 357,
+    "bytes": 198654,
+    "transparent": true,
+    "reference": "09-party"
+  },
+  {
+    "id": "ceremony/veil",
+    "src": "/watercolor/ceremony/veil.png",
+    "width": 374,
+    "height": 321,
+    "bytes": 212835,
+    "transparent": true,
+    "reference": "09-party"
+  },
+  {
+    "id": "ceremony/cord",
+    "src": "/watercolor/ceremony/cord.png",
+    "width": 368,
+    "height": 313,
+    "bytes": 151651,
+    "transparent": true,
+    "reference": "09-party"
+  },
+  {
+    "id": "ceremony/coins",
+    "src": "/watercolor/ceremony/coins.png",
+    "width": 347,
+    "height": 259,
+    "bytes": 184218,
+    "transparent": true,
+    "reference": "09-party"
+  },
+  {
+    "id": "ceremony/bible",
+    "src": "/watercolor/ceremony/bible.png",
+    "width": 371,
+    "height": 336,
+    "bytes": 266813,
+    "transparent": true,
+    "reference": "09-party"
+  },
+  {
+    "id": "ceremony/gift",
+    "src": "/watercolor/ceremony/gift.png",
+    "width": 367,
+    "height": 333,
+    "bytes": 264513,
+    "transparent": true,
+    "reference": "09-party"
+  },
+  {
+    "id": "ceremony/guests",
+    "src": "/watercolor/ceremony/guests.png",
+    "width": 387,
+    "height": 401,
+    "bytes": 317481,
+    "transparent": true,
+    "reference": "09-party"
+  },
+  {
+    "id": "ceremony/child",
+    "src": "/watercolor/ceremony/child.png",
+    "width": 348,
+    "height": 331,
+    "bytes": 241424,
+    "transparent": true,
+    "reference": "09-party"
+  },
+  {
+    "id": "ceremony/check",
+    "src": "/watercolor/ceremony/check.png",
+    "width": 344,
+    "height": 295,
+    "bytes": 90809,
+    "transparent": true,
+    "reference": "09-party"
+  },
+  {
+    "id": "venues/chapel",
+    "src": "/watercolor/venues/chapel.png",
+    "width": 930,
+    "height": 633,
+    "bytes": 1495367,
+    "transparent": true,
+    "reference": "05-timeline"
+  },
+  {
+    "id": "venues/pavilion",
+    "src": "/watercolor/venues/pavilion.png",
+    "width": 956,
+    "height": 597,
+    "bytes": 1702610,
+    "transparent": true,
+    "reference": "05-timeline"
+  },
+  {
+    "id": "formal/lilac-gown",
+    "src": "/watercolor/formal/lilac-gown.png",
+    "width": 303,
+    "height": 478,
+    "bytes": 303953,
+    "transparent": true,
+    "reference": "04-attire"
+  },
+  {
+    "id": "formal/grey-suit",
+    "src": "/watercolor/formal/grey-suit.png",
+    "width": 200,
+    "height": 480,
+    "bytes": 194429,
+    "transparent": true,
+    "reference": "04-attire"
+  },
+  {
+    "id": "formal/blue-gown",
+    "src": "/watercolor/formal/blue-gown.png",
+    "width": 303,
+    "height": 469,
+    "bytes": 292268,
+    "transparent": true,
+    "reference": "04-attire"
+  },
+  {
+    "id": "formal/floral-yellow",
+    "src": "/watercolor/formal/floral-yellow.png",
+    "width": 301,
+    "height": 477,
+    "bytes": 332185,
+    "transparent": true,
+    "reference": "04-attire"
+  },
+  {
+    "id": "formal/khaki-suit",
+    "src": "/watercolor/formal/khaki-suit.png",
+    "width": 204,
+    "height": 480,
+    "bytes": 217446,
+    "transparent": true,
+    "reference": "04-attire"
+  },
+  {
+    "id": "formal/floral-pink",
+    "src": "/watercolor/formal/floral-pink.png",
+    "width": 313,
+    "height": 478,
+    "bytes": 350453,
+    "transparent": true,
+    "reference": "04-attire"
+  },
+  {
+    "id": "guests/tan-suit",
+    "src": "/watercolor/guests/tan-suit.png",
+    "width": 284,
+    "height": 708,
+    "bytes": 365830,
+    "transparent": true,
+    "reference": "04-attire"
+  },
+  {
+    "id": "guests/blush-dress",
+    "src": "/watercolor/guests/blush-dress.png",
+    "width": 352,
+    "height": 700,
+    "bytes": 340758,
+    "transparent": true,
+    "reference": "04-attire"
+  },
+  {
+    "id": "guests/blue-suit",
+    "src": "/watercolor/guests/blue-suit.png",
+    "width": 284,
+    "height": 708,
+    "bytes": 360310,
+    "transparent": true,
+    "reference": "04-attire"
+  },
+  {
+    "id": "guests/yellow-dress",
+    "src": "/watercolor/guests/yellow-dress.png",
+    "width": 393,
+    "height": 684,
+    "bytes": 413851,
+    "transparent": true,
+    "reference": "04-attire"
+  },
+  {
+    "id": "florals/left-spray",
+    "src": "/watercolor/florals/left-spray.png",
+    "width": 449,
+    "height": 573,
+    "bytes": 323273,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "florals/right-spray",
+    "src": "/watercolor/florals/right-spray.png",
+    "width": 425,
+    "height": 568,
+    "bytes": 375543,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "florals/divider",
+    "src": "/watercolor/florals/divider.png",
+    "width": 572,
+    "height": 116,
+    "bytes": 101090,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "florals/posy",
+    "src": "/watercolor/florals/posy.png",
+    "width": 547,
+    "height": 497,
+    "bytes": 483282,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "layers/back",
+    "src": "/watercolor/layers/back.png",
+    "width": 865,
+    "height": 492,
+    "bytes": 793078,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "layers/pocket",
+    "src": "/watercolor/layers/pocket.png",
+    "width": 863,
+    "height": 473,
+    "bytes": 754350,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "layers/flap",
+    "src": "/watercolor/layers/flap.png",
+    "width": 861,
+    "height": 383,
+    "bytes": 576069,
+    "transparent": true,
+    "reference": "01-cover"
+  },
+  {
+    "id": "frames/instant",
+    "src": "/watercolor/frames/instant.png",
+    "width": 461,
+    "height": 595,
+    "bytes": 422902,
+    "transparent": true,
+    "reference": "02-invite"
+  },
+  {
+    "id": "frames/oval",
+    "src": "/watercolor/frames/oval.png",
+    "width": 470,
+    "height": 604,
+    "bytes": 378008,
+    "transparent": true,
+    "reference": "02-invite"
+  },
+  {
+    "id": "frames/scalloped",
+    "src": "/watercolor/frames/scalloped.png",
+    "width": 493,
+    "height": 499,
+    "bytes": 370237,
+    "transparent": true,
+    "reference": "02-invite"
+  },
+  {
+    "id": "frames/torn",
+    "src": "/watercolor/frames/torn.png",
+    "width": 638,
+    "height": 445,
+    "bytes": 436145,
+    "transparent": true,
+    "reference": "02-invite"
+  }
+]
