@@ -23,9 +23,11 @@ Edit `content.ts`. Everything a guest reads about your day is in that file. Chan
 |---|---|
 | Names, hashtag | `couple` |
 | Date and time (six fields, keep them in agreement) | `date` |
+| Address of the live site | `siteUrl`. Link previews in chats need it. It can stay empty on Vercel |
 | RSVP form link | `rsvpUrl`. It is a placeholder now |
-| Songs | `music`. The files are in `public/music/`. The first one starts when a guest opens the invitation |
+| Songs | `music`. The files are in `public/music/`. One starts when a guest opens the invitation, and the order is random for each visit |
 | Venue and map link | `venue` |
+| Dress code | `dressCode`, `dressCodeNote`, `palette`. The suits of the Best Man and the Groomsmen are in `bestMan` and `groomsmen`, just above |
 | Entourage | `entourage`. The names are placeholders. Long names wrap |
 
 Section headings and button text are in the page files in `app/`.
@@ -45,6 +47,7 @@ The photos are from the pre-nup shoot, saved at 2400 px. To change one:
 | `envelope` | Upright | Large photo on the invitation |
 | `details`, `footer` | Wide, couple on the right | Behind white text |
 | `entourage` | Wide, couple on the right | Behind white text |
+| `share` | Wide, couple near the middle, under 300 KB | Preview when someone shares a link |
 | `dressCode`, `timeline` | Wide | Phones only |
 | `faq`, `party` | Any, faces near the middle | Oval and round frames |
 | `gallery` | Any, as many as you like | Gallery. The first two also show on the invitation |
@@ -57,7 +60,7 @@ app/                  one folder for each page
 components/
   art.tsx             <Art id="florals/divider">: one painting from the kit
   ui.tsx              section, heading, divider, photo
-  Music.tsx           the songs and the pause button
+  Music.tsx           the songs, the small button on every page, and the player on the details page
   Motion.tsx          reveal, parallax and timeline drawing on scroll
   SceneLayer.tsx      loads 3D after the page, stops it off screen, keeps the paintings if 3D fails
   InviteBoard.tsx     the cards on the invitation

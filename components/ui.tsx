@@ -23,7 +23,7 @@ export function Heading({ as: Tag = "h2", caps, children, note, className = "" }
         {caps && <span className="caps block text-lg text-olive sm:text-2xl">{caps}</span>}
         <span className="script block text-[clamp(2.1rem,10.8vw,6.5rem)] sm:text-[min(7.2vw,6.5rem)]">{children}</span>
       </Tag>
-      {note && <p className="text-lg italic text-olive sm:text-xl">{note}</p>}
+      {note && <p className="mt-2 text-lg italic text-olive sm:mt-4 sm:text-xl">{note}</p>}
     </header>
   );
 }

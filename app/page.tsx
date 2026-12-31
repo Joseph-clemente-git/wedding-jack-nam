@@ -68,25 +68,25 @@ export default function Cover() {
   }
 
   return (
-    <div ref={root} data-stage className="paper appear relative flex min-h-svh flex-col items-center justify-center gap-[clamp(1.25rem,6svh,4.5rem)] overflow-hidden px-4 py-[clamp(1.5rem,5svh,4rem)] text-center portrait:gap-0">
-      <Corners eager parallax={false} />
+    <div ref={root} data-stage className="paper appear relative flex min-h-svh flex-col items-center justify-center gap-[clamp(1.25rem,6svh,4.5rem)] overflow-hidden px-4 py-[clamp(1.25rem,5svh,4rem)] text-center portrait:gap-0">
+      <Corners eager parallax={false} className="max-[361px]:*:max-w-[25vw]" />
 
-      <header data-words className="relative z-10">
+      <header data-words className="relative z-10 landscape:mb-[4svh]">
         <h1>
-          <span className="caps rise block text-[clamp(0.95rem,2.6svh,1.75rem)] text-olive">The wedding of</span>
-          <span className="script names rise block whitespace-nowrap text-[clamp(2.75rem,min(15.8vw,15svh),9.5rem)] leading-[1.15]!">{names}</span>
+          <span className="caps rise block text-[clamp(1rem,2.6svh,1.75rem)] font-semibold text-olive">The wedding of</span>
+          <span className="script names rise block whitespace-nowrap text-[clamp(2.75rem,min(15.8vw,15svh),9.5rem)] leading-[1.15]! landscape:text-[clamp(2.75rem,min(15.8vw,13.2svh),9rem)]">{names}</span>
         </h1>
-        <p className="rise landscape:-mt-[1.5svh] text-[clamp(1.35rem,3.6svh,2.25rem)] italic text-olive">{day}</p>
+        <p className="rise landscape:-mt-[1.5svh] text-[clamp(1.4rem,3.7svh,2.4rem)] font-semibold italic text-olive">{day}</p>
       </header>
 
       {/* Phones: the couple looks out from behind the envelope. */}
-      <div data-photo className="relative -mb-[14vw] mt-[2svh] hidden h-[min(34svh,82vw)] w-[min(84vw,34rem)] portrait:block">
+      <div data-photo className="relative -mb-[min(14vw,3.5rem)] mt-[2svh] hidden h-[min(34svh,82vw)] w-[min(84vw,34rem)] portrait:block">
         <div className="appear absolute inset-0">
           <Photo src={photos.cover} alt={names} eager sizes="(max-width: 700px) 84vw, 34rem" focus="50% 6%" className="[mask-composite:intersect] [mask-image:linear-gradient(90deg,#0000,#000_18%,#000_82%,#0000),linear-gradient(#0000,#000_16%,#000_72%,#0000)]" />
         </div>
       </div>
 
-      <Link href="/invite" onClick={open} aria-label="Open the envelope" tabIndex={-1} className="relative z-10 block w-[min(52vw,24rem)] landscape:w-[min(30vw,47svh)] [@media(orientation:landscape)_and_(max-height:500px)]:translate-y-3.5">
+      <Link href="/invite" onClick={open} aria-label="Open the envelope" tabIndex={-1} className="relative z-10 block w-[min(52vw,24rem)] landscape:w-[min(30vw,45svh)] [@media(orientation:landscape)_and_(max-height:500px)]:translate-y-3.5">
         <span ref={slot} className="appear block">
           <span aria-hidden className={`relative block transition-opacity duration-500 ${show3D ? "opacity-0" : ""}`}>
             <Art data-closed id="envelopes/closed" eager sizes="(orientation: portrait) 52vw, 31vw" className="w-full drop-shadow-xl" />
@@ -100,7 +100,7 @@ export default function Cover() {
         </span>
       </Link>
 
-      <Link href="/invite" onClick={open} data-words className={`${pill} rise relative z-30 mt-[clamp(0.5rem,2svh,1.5rem)] min-h-14 text-[clamp(1.2rem,2.8svh,1.75rem)] portrait:mt-[7svh] portrait:min-w-60 landscape:min-w-72`}>
+      <Link href="/invite" onClick={open} data-words className={`${pill} rise relative z-30 mt-[clamp(0.5rem,2svh,1.5rem)] min-h-14 text-[clamp(1.25rem,2.8svh,1.75rem)] font-semibold portrait:mt-[7svh] portrait:min-w-60 landscape:min-w-72`}>
         <Icon name="envelope" className="size-8" />
         Open Invitation
       </Link>

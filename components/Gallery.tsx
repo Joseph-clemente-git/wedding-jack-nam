@@ -128,7 +128,7 @@ export function Gallery({ shots }: { shots: Shot[] }) {
   const round = "grid size-12 cursor-pointer place-items-center rounded-full bg-olive text-ivory shadow-paper transition hover:bg-olive-deep disabled:cursor-default disabled:opacity-35";
   return (
     <>
-      <ul className="mx-auto grid max-w-5xl grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-3">
+      <ul className="mx-auto grid max-w-5xl grid-cols-2 gap-x-5 gap-y-11 sm:gap-x-10 sm:gap-y-16 lg:grid-cols-3">
         {shots.map((shot, i) => (
           <li key={i} data-reveal>
             <button type="button" ref={(el) => { thumbs.current[i] = el; }} onClick={() => show(i)} aria-label={`Open photo ${i + 1}: ${shot.alt}`} style={{ rotate: `${turns[i % turns.length]}deg` }} className="paper relative block w-full cursor-zoom-in p-[3.5%] shadow-paper transition duration-300 hover:z-10 hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-[0_2px_3px_rgb(91_70_50/0.18),0_22px_34px_-8px_rgb(91_70_50/0.4)] focus-visible:-translate-y-1.5">
@@ -151,10 +151,10 @@ export function Gallery({ shots }: { shots: Shot[] }) {
         {/* A native scroll strip: swipe, trackpad and momentum come from the browser. */}
         <div ref={strip} tabIndex={-1} onScroll={(e) => { const w = e.currentTarget.clientWidth; if (w && open) setCurrent(Math.round(e.currentTarget.scrollLeft / w)); }} className="viewer absolute inset-0 flex snap-x snap-mandatory overflow-x-auto overscroll-contain">
           {shots.map((shot, i) => (
-            <figure key={i} className="flex h-full w-full shrink-0 snap-center snap-always flex-col items-center justify-center gap-4 px-4 pb-24 pt-20 sm:px-24" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+            <figure key={i} className="flex h-full w-full shrink-0 snap-center snap-always flex-col items-center justify-center gap-5 px-4 pb-26 pt-20 sm:px-24 [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:pb-22 [@media(max-height:500px)]:pt-4" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
               {/* The dialog is always in the page, so load the large files only when it is open. */}
               <span className="relative min-h-0 w-full max-w-5xl flex-1">{open && Math.abs(i - current) < 2 ? <Photo src={shot.src} alt={shot.alt} sizes="100vw" eager className="object-contain! drop-shadow-xl" /> : null}</span>
-              <figcaption className="text-center text-xl opacity-[var(--words,1)]"><q className="italic">{shot.verse}</q> <cite className="block text-base not-italic">{shot.ref}</cite></figcaption>
+              <figcaption className="text-balance text-center text-[clamp(1.25rem,5.6vw,1.5rem)] leading-snug opacity-[var(--words,1)]"><q className="italic">{shot.verse}</q> <cite className="mt-1 block text-lg leading-snug not-italic">{shot.ref}</cite></figcaption>
             </figure>
           ))}
         </div>

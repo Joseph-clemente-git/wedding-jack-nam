@@ -34,15 +34,15 @@ const piece = (id: string, tall: Spot, wide: Spot, turn: number, ...sheets: Shee
 
 const [first, second] = photos.gallery;
 const makePieces = () => [
-  piece("envelope", [68.5, 18.6, 41], [49.6, 27.6, 29], 0),
-  piece("portrait", [28.5, 19, 37], [19.6, 35, 23], -6, { model: "Instant", ratio: 595 / 461, photo: small(photos.envelope) }),
-  piece("date", [50, 41.5, 36], [82.3, 35, 20.5], 3, { model: "Date", ratio: 552 / 456 }),
-  piece("entourage", [27.5, 62.8, 44], [17.8, 75.5, 23], -3, { model: "Ticket", ratio: 378 / 558 }),
-  piece("rsvp", [74, 62.6, 32], [38.7, 76, 17], 1, { model: "Rsvp", ratio: 556 / 445 }),
-  piece("details", [27.5, 82.5, 39], [58.2, 75.2, 19], 0, { model: "Tag", ratio: 567 / 484 }),
-  piece("gallery", [72, 82, 46], [81.6, 74.5, 27], 1,
-    { model: "Instant", ratio: 595 / 461, x: 0.23, y: -0.03, w: 0.5, r: -5, photo: small(second.src) },
-    { model: "Instant", ratio: 595 / 461, x: -0.21, y: 0.02, w: 0.56, r: 7, z: 0.03, photo: small(first.src) }),
+  piece("envelope", [68.5, 17.8, 41], [49.6, 27.6, 29], 0),
+  piece("portrait", [28.5, 18.1, 37], [19.6, 35, 23], -6, { model: "Instant", ratio: 595 / 461, photo: small(photos.envelope) }),
+  piece("date", [50, 41.8, 39], [82.3, 34, 20.5], 3, { model: "Date", ratio: 552 / 456 }),
+  piece("entourage", [27.5, 63.9, 44], [17.8, 75.5, 23], -3, { model: "Ticket", ratio: 378 / 558 }),
+  piece("rsvp", [74, 63.8, 32], [38.7, 76, 17], 1, { model: "Rsvp", ratio: 556 / 445 }),
+  piece("details", [27.5, 83.6, 39], [58.2, 75.2, 19], 0, { model: "Tag", ratio: 567 / 484 }),
+  piece("gallery", [72, 84.3, 46], [81.6, 76, 27], 1,
+    { model: "Instant", ratio: 595 / 461, x: 0.27, y: 0, w: 0.46, r: -5, photo: small(second.src) },
+    { model: "Instant", ratio: 595 / 461, x: -0.17, y: 0.02, w: 0.64, r: 7, z: 0.03, photo: small(first.src) }),
 ];
 
 const css = ({ x, y, z, rx, ry, rz, s }: Piece["state"]) =>
@@ -166,22 +166,22 @@ export function InviteBoard() {
 
         {card("portrait", <>
           <Instant src={photos.envelope} alt={`${couple.groom} and ${couple.bride}`} hidden={show3D} />
-          <p className={`${label} script names bottom-[5%] text-[14cqw]`}>{couple.groom} &amp; {couple.bride}</p>
+          <p className={`${label} script names bottom-[5.5%] text-[15.5cqw]`}>{couple.groom} &amp; {couple.bride}</p>
         </>)}
 
         {card("date", <>
           <Art id="stationery/date" eager sizes="(orientation: portrait) 40vw, 22vw" className={paper} />
-          <p className={`${label} top-[36%] text-[12.5cqw] font-semibold italic leading-[1.12]!`}>
+          <p className={`${label} top-[32.5%] text-[13.6cqw] font-semibold italic leading-[1.12]!`}>
             <span>{date.long.split(", ")[0]},</span>
             <span>{date.long.split(", ").slice(1).join(", ")}</span>
-            <span className="my-[5cqw] h-px w-[58%] bg-olive/50" />
-            <span className="px-[14%] text-[10.5cqw]">{date.time}</span>
+            <span className="my-[4.5cqw] h-px w-[58%] bg-olive/50" />
+            <span className="text-balance px-[12%] text-[12cqw]">{date.time}</span>
           </p>
         </>)}
 
         {card("entourage", <>
           <Art id="stationery/ticket" eager sizes="(orientation: portrait) 46vw, 24vw" className={paper} />
-          <span className={`${label} top-[43%]`}><span className="text-[15.5cqw] font-semibold italic">Entourage</span></span>
+          <span className={`${label} top-[46%]`}><span className="text-[16.5cqw] font-semibold italic">Entourage</span></span>
         </>, "/entourage", "Entourage: the people who stand with us")}
 
         {card("rsvp", <>
@@ -196,9 +196,11 @@ export function InviteBoard() {
 
         {card("gallery", <>
           <span className="block aspect-[1.32]" />
-          <span className="absolute left-[73%] top-1/2 block w-1/2 @container" style={{ transform: "translate(-50%,-46%) rotate(5deg)" }}><Instant src={second.src} hidden={show3D} /></span>
-          <span className="absolute left-[29%] top-1/2 block w-[56%] @container" style={{ transform: "translate(-50%,-52.5%) rotate(-7deg)" }}><Instant src={first.src} hidden={show3D} /></span>
-          <span className={`${label} top-[81.5%]`}><span className="text-[8.8cqw] font-semibold italic">Pre-Nup Photos</span></span>
+          <span className="absolute left-[77%] top-1/2 block w-[46%] @container" style={{ transform: "translate(-50%,-50%) rotate(5deg)" }}><Instant src={second.src} hidden={show3D} /></span>
+          <span className="absolute left-[33%] top-1/2 block w-[64%] @container" style={{ transform: "translate(-50%,-52.4%) rotate(-7deg)" }}>
+            <Instant src={first.src} hidden={show3D} />
+            <span className={`${label} bottom-[6%] whitespace-nowrap text-[14.4cqw] font-semibold italic`}>Pre-Nup Photos</span>
+          </span>
         </>, "/gallery", "Pre-nup photos")}
 
         {!show3D && <>

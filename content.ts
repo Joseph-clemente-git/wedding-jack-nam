@@ -20,14 +20,21 @@ export const date = {
   time: "at 3 in the afternoon",
 };
 
+// The address of the live site, for example "https://jackandnam.com". Link previews need it to find their photo. Vercel fills it in by itself, so there it can stay empty.
+export const siteUrl = "";
+
 export const invitation = "Please join us as we celebrate the wedding of";
 
 // Link the blue "Kindly RSVP here" card to your form (Google Form, Tally, etc.).
 export const rsvpUrl = "https://forms.gle/your-form-id";
 
-// The first song starts when a guest opens the invitation. The songs play in this order, then again from the top.
+// A song starts when a guest opens the invitation. The order is random and new for each visit. The player on the details page shows the title and artist.
 // The files are in public/music/. Cut any silence at the start of a file, or the music seems late.
-export const music = ["/music/dulo-ng-pahina.mp3", "/music/miracle.mp3"];
+export const music = [
+  { src: "/music/dulo-ng-pahina.mp3", title: "Dulo Ng Pahina", artist: "Wilbert Ross" },
+  { src: "/music/miracle.mp3", title: "Miracle", artist: "Riley Clemmons" },
+  { src: "/music/libu-libong-buwan.mp3", title: "Libu-Libong Buwan (Uuwian)", artist: "Kyle Raphael" },
+];
 
 export const photos = {
   cover: prenup(3487), // phone cover, behind the envelope
@@ -39,6 +46,7 @@ export const photos = {
   entourage: prenup(3945), // wide
   party: [prenup(3763), prenup(3969)], // round
   footer: prenup(3980), // wide
+  share: prenup(3980), // wide, in the preview when someone shares a link
   // The first two photos also show on the invitation page. `focus` is the point that stays in view when a photo is cropped. `verse` (World English Bible) shows under the large photo; `alt` is read to guests who cannot see it.
   gallery: [
     { src: prenup(3902), alt: "A warm hug at the picnic", focus: "50% 28%", verse: "Love is patient and is kind.", ref: "1 Corinthians 13:4" },
@@ -88,25 +96,28 @@ export const venue = {
   map: "https://www.google.com/maps/search/?api=1&query=10.321669383744268,123.9677468675058",
 };
 
+// To change the color of a suit, edit it here. `wear` is the text, `outfit` is the painting, and `color` is the circle in the row of wedding colors.
+const bestMan = { wear: "Light beige suit", outfit: "formal/light-beige-suit", color: "#eddecf" };
+const groomsmen = { wear: "Dark blue suit", outfit: "formal/navy-suit", color: "#192444" };
+
+// `child: true` paints the outfit smaller than the outfits of the adults.
 export const dressCode = [
-  {
-    group: "Principal Sponsors",
-    note: "Ninongs: Light Grey Suit · Ninangs: Long Formal Dress in Lilac, Purple or Dusty Blue",
-    outfits: ["formal/lilac-gown", "formal/grey-suit", "formal/blue-gown"],
-  },
-  {
-    group: "Entourage",
-    note: "Groomsmen: Beige Khaki Suit · Bridesmaids: Mismatched Floral Spring Dresses",
-    outfits: ["formal/floral-pink", "formal/khaki-suit", "formal/floral-yellow"],
-  },
-  {
-    group: "Guests",
-    note: "We kindly request that you wear plain semi-formal attire in line with our wedding theme. As always, we respectfully request no white attire, as this color is reserved for the bride.",
-    outfits: ["guests/tan-suit", "guests/blush-dress", "guests/blue-suit", "guests/yellow-dress"],
-  },
+  { group: "Mothers", wear: "Gray formal gown", outfits: ["formal/gray-gown"] },
+  { group: "Principal Sponsors", wear: "Beige formal attire", outfits: ["formal/beige-gown", "formal/khaki-suit"] },
+  { group: "Secondary Sponsors", wear: "Any pastel color", outfits: ["formal/lilac-gown", "formal/blue-gown"] },
+  { group: "Maid of Honor", wear: "Floral pastel long gown", outfits: ["formal/floral-pink"] },
+  { group: "Best Man", wear: bestMan.wear, outfits: [bestMan.outfit] },
+  { group: "Bridesmaids", wear: "Plain pastel long gowns", outfits: ["formal/lilac-gown", "formal/blue-gown", "guests/blush-dress"] },
+  { group: "Groomsmen", wear: groomsmen.wear, outfits: [groomsmen.outfit] },
+  { group: "Flower Girls", wear: "Any pastel-colored dress", outfits: ["formal/flower-girl-mint"], child: true },
+  { group: "Ring & Bible Bearers", wear: "Dark blue suit", outfits: ["formal/bearer-navy-suit"], child: true },
+  { group: "Guests", wear: "Pastel or floral pastel long gowns", outfits: ["guests/blush-dress", "formal/floral-yellow", "formal/floral-pink"] },
 ];
 
-export const palette = ["#f3b17f", "#f8e4a7", "#f599ae", "#dcbef0", "#a7d2f3", "#cee0b6"];
+export const dressCodeNote = "As always, we respectfully request no white attire, as this color is reserved for the bride.";
+
+// Silver gray, beige, light beige, blush pink, pastel lavender, powder blue, pastel yellow, mint green, dark navy blue.
+export const palette = ["#afadb5", "#e6bc91", bestMan.color, "#f2aeb4", "#dabde4", "#aec5e6", "#f9e5b2", "#c3dcc0", groomsmen.color];
 
 export const timeline = [
   { time: "2:30 PM", label: "Calling Time", icon: "schedule/clock" },

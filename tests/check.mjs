@@ -67,10 +67,41 @@ const tests = {
     assert.equal((await song()).paused, true, "paused");
     await page.getByRole("button", { name: "Play music" }).click();
     await playsPast(time);
-    for (const name of ["miracle", "dulo-ng-pahina"]) {
-      await page.locator("audio").evaluate((a) => { a.currentTime = a.duration - 0.5; });
-      await page.waitForFunction((n) => { const a = document.querySelector("audio"); return a.src.includes(n) && !a.paused && a.currentTime > 0.2; }, name, { timeout: 8000 });
+    for (let i = 0; i < 2; i++) {
+      const before = await page.locator("audio").evaluate((a) => { a.currentTime = a.duration - 0.5; return a.src; });
+      await page.waitForFunction((old) => { const a = document.querySelector("audio"); return a.src !== old && !a.paused && a.currentTime > 0.2; }, before, { timeout: 8000 });
     }
+  }),
+  "the first song is random": async () => {
+    const firsts = new Set();
+    for (let i = 0; i < 12 && firsts.size < 2; i++) await visit("details", {}, async (page) => { // the same song 12 times by chance: 1 in 177147
+      await page.waitForFunction(() => document.querySelector("audio").src);
+      firsts.add(await page.locator("audio").evaluate((a) => a.src));
+    });
+    assert(firsts.size > 1, "always the same first song");
+  },
+  "the player on the details page controls the music": () => visit("details", { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, async (page) => {
+    const player = page.getByRole("region", { name: "Music player" });
+    const audio = () => page.locator("audio").evaluate((a) => ({ src: a.src, paused: a.paused, time: a.currentTime }));
+    const plays = () => page.waitForFunction(() => { const a = document.querySelector("audio"); return !a.paused && a.currentTime > 0.3; }, null, { timeout: 8000 });
+    await page.waitForTimeout(1000);
+    await page.locator("section[data-music]").evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); // it comes in on scroll
+    await page.waitForTimeout(1500);
+    await player.getByRole("button", { name: "Play" }).tap(); // one tap must not start and then pause
+    await plays();
+    const first = await audio(), title = await player.getByRole("heading").innerText();
+    await player.getByRole("button", { name: "Next song" }).tap();
+    await page.waitForFunction((old) => document.querySelector("audio").src !== old, first.src);
+    await plays();
+    assert.notEqual(await player.getByRole("heading").innerText(), title, "the title follows the song");
+    await player.getByRole("button", { name: "Previous song" }).tap();
+    await plays();
+    assert.equal((await audio()).src, first.src, "back to the first song");
+    await player.getByRole("slider").fill("60");
+    await page.waitForFunction(() => document.querySelector("audio").currentTime >= 60);
+    await page.getByRole("button", { name: "Pause music" }).tap(); // the small button and the player agree
+    await player.getByRole("button", { name: "Play" }).waitFor();
+    assert.equal((await audio()).paused, true, "paused");
   }),
   "without the cover, the first tap or key starts the music, and a pause stays": async () => {
     const plays = (page) => page.waitForFunction(() => { const a = document.querySelector("audio"); return !a.paused && a.currentTime > 0.3; }, null, { timeout: 8000 });
@@ -226,6 +257,30 @@ const touch = (type, x) => cdp.send("Input.dispatchTouchEvent", { type, touchPoi
     assert.equal(hidden, 0);
   }),
 };
+
+for (const width of [320, ...sizes.map(([w]) => w)]) {
+  tests[`dress code: outfits load, stay in their column and stand on one line at ${width}`] = () => visit("details", { viewport: { width, height: 900 }, reducedMotion: "reduce" }, async (page) => {
+    const section = page.locator("#dress-code");
+    await section.locator("img").evaluateAll((all) => Promise.all(all.map((i) => { i.loading = "eager"; return i.decode(); })));
+    const groups = await section.locator("div:has(> h3)").evaluateAll((all) => all.map((group) => {
+      const outfits = [...group.querySelectorAll('img[src*="formal"], img[src*="guests"]')], box = group.getBoundingClientRect();
+      const rects = outfits.map((i) => i.getBoundingClientRect());
+      return {
+        name: group.querySelector("h3").textContent,
+        top: Math.round(box.top),
+        floor: rects.map((r) => Math.round(r.bottom)),
+        fits: rects.every((r, i) => r.left >= box.left - 1 && r.right <= box.right + 1 && (!i || r.left >= rects[i - 1].right)),
+        shape: outfits.every((i, n) => Math.abs(rects[n].width / rects[n].height - i.getAttribute("width") / i.getAttribute("height")) < 0.01),
+      };
+    }));
+    assert.equal(groups.length, 10);
+    assert.deepEqual(groups.filter((g) => !g.floor.length || !g.fits || !g.shape), []);
+    const rows = Object.values(Object.groupBy(groups, (g) => g.top));
+    assert.deepEqual(rows.map((r) => r.length), width >= 1024 ? [3, 4, 3] : Array(width >= 768 ? 5 : 10).fill(width >= 768 ? 2 : 1));
+    for (const row of rows) assert.equal(new Set(row.flatMap((g) => g.floor)).size, 1, `${row[0].name}: outfits do not stand on one line`);
+    if (shots) await section.screenshot({ path: `${shots}/dress-code-${width}.png` });
+  });
+}
 
 // Every page at every size: no sideways scroll, no clipped or overlapping controls.
 for (const [width, height] of sizes) {

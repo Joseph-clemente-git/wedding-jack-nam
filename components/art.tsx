@@ -55,6 +55,8 @@ const paths = {
   pin: <><path d="M12 21.5S5 14.6 5 9.4a7 7 0 0 1 14 0c0 5.2-7 12.1-7 12.1Z" /><circle cx="12" cy="9.4" r="2.6" /></>,
   close: <path d="m5 5 14 14M19 5 5 19" />,
   play: <path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none" />,
+  next: <path d="M5.5 6v12l9-6zM16 6h2.5v12H16z" fill="currentColor" stroke="none" />,
+  previous: <path d="M18.5 6v12l-9-6zM8 6H5.5v12H8z" fill="currentColor" stroke="none" />,
   pause: <path d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z" fill="currentColor" stroke="none" />,
 };
 
