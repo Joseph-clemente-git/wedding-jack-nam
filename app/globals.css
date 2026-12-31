@@ -60,6 +60,10 @@ body {
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 @keyframes appear { from { opacity: 0; } }
 @keyframes drift-in { from { opacity: 0; translate: var(--from, 0 0); } }
+@keyframes swipe-hint { 0%, 100% { opacity: 0; transform: translateX(-14px); } 12%, 85% { opacity: 1; transform: none; } }
+.swipe-hint { opacity: 0; animation: swipe-hint 4.5s ease-in-out 1s; }
+/* Chrome also goes back in the history on a sideways swipe. Both at once can leave the site. */
+@media (pointer: coarse) { html:has(.swipe-hint) { overscroll-behavior-x: none; } }
 .rise { animation: rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .appear { animation: appear 0.9s ease-out both; }
 .drift-in { animation: drift-in 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }

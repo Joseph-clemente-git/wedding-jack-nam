@@ -236,6 +236,44 @@ const touch = (type, x) => cdp.send("Input.dispatchTouchEvent", { type, touchPoi
     await page.waitForTimeout(1000);
     assert.match(await page.locator("dialog [aria-live]").innerText(), /^2 \/ /);
   }),
+  "swipe right goes back, other touches do not": async () => {
+    const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
+    const swipe = async (page, [x1, y1], [x2, y2]) => {
+      const cdp = await page.context().newCDPSession(page);
+      const touch = (type, touchPoints) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+      await touch("touchStart", [{ x: x1, y: y1 }]);
+      for (let i = 1; i <= 10; i++) { await touch("touchMove", [{ x: x1 + ((x2 - x1) * i) / 10, y: y1 + ((y2 - y1) * i) / 10 }]); await page.waitForTimeout(16); }
+      await touch("touchEnd", []);
+      await page.waitForTimeout(700);
+    };
+    await Promise.all(["details", "entourage", "gallery"].map((route) => visit(route, phone, async (page) => {
+      await page.waitForTimeout(1000);
+      for (const [from, to] of [[[320, 400], [80, 400]], [[100, 600], [220, 250]], [[100, 400], [150, 400]]]) { // left, a scroll, too short
+        await swipe(page, from, to);
+        assert.equal(new URL(page.url()).pathname, `/${route}`, `${from} to ${to} stays`);
+      }
+      if (route === "gallery") {
+        await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+        await page.getByRole("button", { name: /^Open photo 2:/ }).tap();
+        await page.waitForTimeout(800);
+        await swipe(page, [80, 400], [320, 400]);
+        assert.equal(new URL(page.url()).pathname, "/gallery", "a swipe in the photo viewer changes the photo");
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(900);
+      }
+      await swipe(page, [80, 400], [320, 410]);
+      await at(page, "/invite");
+    })));
+    await visit("details", phone, async (page) => {
+      const slider = page.getByRole("slider");
+      await page.waitForTimeout(1000);
+      await page.locator("section[data-music]").evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+      await page.waitForTimeout(1500);
+      const box = await slider.boundingBox();
+      await swipe(page, [box.x + 20, box.y + box.height / 2], [box.x + box.width - 20, box.y + box.height / 2]);
+      assert.equal(new URL(page.url()).pathname, "/details", "the song slider does not go back");
+    });
+  },
   "no WebGL: PNG envelope, still opens": () => visit("", { noWebGL: true, viewport: { width: 390, height: 844 } }, async (page) => {
     await page.waitForTimeout(2500);
     assert.equal(await page.locator("canvas").count(), 0);

@@ -61,6 +61,7 @@ components/
   art.tsx             <Art id="florals/divider">: one painting from the kit
   ui.tsx              section, heading, divider, photo
   Music.tsx           the songs, the small button on every page, and the player on the details page
+  SwipeBack.tsx       swipe right to go back to the invitation, and its hint
   Motion.tsx          reveal, parallax and timeline drawing on scroll
   SceneLayer.tsx      loads 3D after the page, stops it off screen, keeps the paintings if 3D fails
   InviteBoard.tsx     the cards on the invitation

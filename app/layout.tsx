@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Pinyon_Script } from "next/font/google";
 import { Music } from "@/components/Music";
+import { SwipeBack } from "@/components/SwipeBack";
 import { couple, date, photos, siteUrl, venue } from "@/content";
 import "./globals.css";
 
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-dvh">
         <main className="overflow-clip">{children}</main>
         <Music />
+        <SwipeBack />
       </body>
     </html>
   );
