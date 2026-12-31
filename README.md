@@ -15,6 +15,8 @@ npm run check                        # browser checks against port 3210
 
 `npm run check` needs a browser. Run `npx playwright install chromium` once, or use your own Chrome: `node tests/check.mjs --channel chrome`. Add `--shots some-folder` to save a screenshot of every page at seven sizes.
 
+`node tests/browsers.mjs` makes one guest visit on phone and tablet sizes in the engines of Safari, Firefox and Chrome. Run `npx playwright install webkit firefox` once. It uses your own Chrome.
+
 ## Change the words, names, dates and links
 
 Edit `content.ts`. Everything a guest reads about your day is in that file. Change these before you share the site:
@@ -72,12 +74,13 @@ public/watercolor/    the original paintings and manifest.json. Do not edit
 public/derived/       small textures made from the paintings
 public/models/        the 3D models
 tests/check.mjs       browser checks
+tests/browsers.mjs    a guest visit in Safari, Firefox and Chrome
 ```
 
 - **HTML does the work, 3D is decoration.** Text, links and buttons are normal HTML. The canvas sits behind them and takes no input.
 - **One 3D unit is one CSS pixel.** HTML elements jack the places, and the 3D objects go there. The two stay aligned on every screen size.
 - **GSAP moves plain numbers and the scenes read them.** To change the opening, edit the timeline in `app/page.tsx`.
-- **Speed.** The idle scene draws at 30 frames per second. Call `keepBusy()` from `three/stage.tsx` while something moves on purpose, and it draws on every screen frame.
+- **Speed.** The idle scene draws at 30 frames per second. Call `keepBusy()` from `three/stage.tsx` while something moves on purpose, and it draws on every screen frame. If a phone is too slow, `Pace` in the same file gives the 3D fewer pixels until it keeps up.
 - **No 3D** with reduced motion or without WebGL. The painted envelope takes its place.
 
 The site needs a host that runs Next.js, because the server makes the small photos. A static export does not do that.

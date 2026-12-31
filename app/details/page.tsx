@@ -71,7 +71,10 @@ function DressCode() {
             {/* Adult outfits have one height, --h, and all outfits stand on one line. 53cqw, 22vw and 18vw are the most that let three gowns stand side by side. */}
             <div className="@container mt-7 w-full">
               <div className="flex items-end justify-center gap-[1cqw] md:h-(--h) [--h:min(13rem,53cqw)] md:[--h:min(13rem,22vw)] lg:[--h:min(18vw,15rem)]">
-                {d.outfits.map((id) => <Art key={id} id={id} sizes="11rem" className={`w-auto shrink-0 ${d.child ? "h-[calc(var(--h)*0.74)]!" : "h-(--h)!"}`} />)}
+                {d.outfits.map((id) => {
+                  const size = d.child ? "h-[calc(var(--h)*0.74)]!" : "h-(--h)!";
+                  return <Art key={id} id={id} sizes="(max-width: 768px) 8rem, 11rem" className={`w-auto shrink-0 ${size}`} />;
+                })}
               </div>
             </div>
             <p className="mt-5 max-w-60 text-balance text-xl leading-snug">{d.wear}</p>

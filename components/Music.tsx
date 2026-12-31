@@ -74,7 +74,8 @@ export function Music() {
 
   return (
     <>
-      <audio id={ID} preload="auto" onEnded={() => skip(1)} onPlay={() => { started.current = true; }} />
+      {/* Not preload="auto": that downloads a whole song (3 to 5 MB) before the pictures and the 3D. */}
+      <audio id={ID} preload="metadata" onEnded={() => skip(1)} onPlay={() => { started.current = true; }} />
       {(playing || !cover) && (
         <button data-music type="button" onClick={toggle} aria-label={playing ? "Pause music" : "Play music"} className="fixed bottom-3 right-3 z-30 grid size-10 cursor-pointer place-items-center rounded-full bg-olive text-ivory shadow-paper transition hover:bg-olive-deep sm:bottom-4 sm:right-4 sm:size-12">
           <Icon name={playing ? "pause" : "play"} className="size-5 sm:size-6" />

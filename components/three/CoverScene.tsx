@@ -1,7 +1,7 @@
 "use client";
 
 import { useFrame, useThree } from "@react-three/fiber";
-import { type RefObject, useEffect, useMemo, useRef } from "react";
+import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { type DirectionalLight, type Group, MathUtils } from "three";
 import type { Pose } from "@/components/pose";
 import type { SceneProps } from "@/components/SceneLayer";
@@ -19,6 +19,7 @@ function Cover({ pose, slot, print }: Props) {
   const place = useRef({ x: 0, y: 0, scale: 1 });
   const flowers = useModel("floral-arrangements");
   const portrait = size.width < size.height;
+  const [shadowMap] = useState(Math.min(size.width, size.height) < 600 ? 512 : 1024); // the envelope is small on phones. Fixed, because three cannot resize it
 
   // Rendering a spray takes it out of `flowers`, so look it up only once for each model.
   // z keeps the lowest petals and leaves in front of the flap (0.124), also when the spray sways.
@@ -84,7 +85,7 @@ function Cover({ pose, slot, print }: Props) {
     <>
       <ambientLight intensity={2.05} color="#fffaf2" />
       <group ref={root}>
-        <directionalLight ref={light} castShadow position={[-2.4, 3.4, 5]} intensity={1.5} color="#fff4e2" shadow-mapSize={[1024, 1024]} shadow-bias={-0.0008} shadow-normalBias={1.2} shadow-radius={5} shadow-intensity={0.8} />
+        <directionalLight ref={light} castShadow position={[-2.4, 3.4, 5]} intensity={1.5} color="#fff4e2" shadow-mapSize={[shadowMap, shadowMap]} shadow-bias={-0.0008} shadow-normalBias={1.2} shadow-radius={(5 * shadowMap) / 1024} shadow-intensity={0.8} />
         <SoftShadow name="envelope" width={3} height={1.8} />
         <Envelope pose={pose} print={print} />
         {sprays.map(({ spray }) => <primitive key={spray.name} object={spray} />)}

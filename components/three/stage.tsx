@@ -2,8 +2,8 @@
 
 import { useGLTF } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { DoubleSide, type Mesh, type MeshStandardMaterial, type Object3D, type PerspectiveCamera, SRGBColorSpace, type Texture, TextureLoader } from "three";
+import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { DoubleSide, type Mesh, MeshLambertMaterial, type MeshStandardMaterial, type Object3D, type PerspectiveCamera, SRGBColorSpace, type Texture, TextureLoader } from "three";
 import { PERSPECTIVE } from "@/components/perspective";
 import type { SceneProps } from "@/components/SceneLayer";
 
@@ -13,9 +13,11 @@ import type { SceneProps } from "@/components/SceneLayer";
 let busyUntil = 0;
 export const keepBusy = (ms = 250) => { busyUntil = Math.max(busyUntil, performance.now() + ms); };
 
-function Pace({ active, onReady }: { active: boolean; onReady: () => void }) {
+/** Most canvas pixels for each CSS pixel. A slow phone gets fewer, also on the next page with 3D. */
+let sharpness = 1.75;
+
+function Pace({ active, onReady, onSlow }: { active: boolean; onReady: () => void; onSlow: () => void }) {
   const invalidate = useThree((s) => s.invalidate);
-  const setDpr = useThree((s) => s.setDpr);
   const frames = useRef({ count: 0, slow: 0, total: 0 });
   const running = useRef(false);
 
@@ -33,14 +35,15 @@ function Pace({ active, onReady }: { active: boolean; onReady: () => void }) {
 
   useFrame((_, delta) => {
     // Fiber draws the next screen frame only if the request comes from inside useFrame.
-    if (running.current && performance.now() < busyUntil) invalidate();
+    const busy = performance.now() < busyUntil;
+    if (running.current && busy) invalidate();
     const f = frames.current;
     if (f.total++ === 1) onReady(); // the first frame has reached the screen
-    if (f.total < 30 || performance.now() > busyUntil) return;
+    if (f.total < 10) return; // the first frames also build the shaders
     f.count++;
-    if (delta > 1 / 28) f.slow++;
-    if (f.count === 40) {
-      if (f.slow > 20) setDpr(1); // a slow phone gets fewer pixels
+    if (delta > (busy ? 1 / 28 : 1 / 20)) f.slow++;
+    if (f.count === 12) { // short, so that a slow phone is ready before the guest opens the envelope
+      if (f.slow > 7) onSlow();
       f.count = f.slow = 0;
     }
   });
@@ -59,11 +62,12 @@ function PixelCamera() {
 }
 
 export function Stage({ active, onReady, onFail, shadows, children }: SceneProps & { shadows?: boolean; children: ReactNode }) {
+  const [dpr, setDpr] = useState(sharpness); // a prop, because Fiber applies it again on each render
   return (
     <Canvas
       flat // no tone mapping, so the painted colors stay as they are
       shadows={shadows ? "percentage" : false}
-      dpr={[1, 1.75]}
+      dpr={[Math.min(1, dpr), dpr]}
       frameloop="demand"
       camera={{ position: [0, 0, PERSPECTIVE], near: 20, far: PERSPECTIVE * 2 }}
       style={{ pointerEvents: "none" }}
@@ -73,7 +77,7 @@ export function Stage({ active, onReady, onFail, shadows, children }: SceneProps
       }}
     >
       <PixelCamera />
-      <Pace active={active} onReady={onReady} />
+      <Pace active={active} onReady={onReady} onSlow={() => setDpr(sharpness = sharpness > 1 ? 1 : 0.75)} />
       {children}
     </Canvas>
   );
@@ -87,7 +91,10 @@ function dress(root: Object3D) {
     o.userData.home = { position: o.position.clone(), rotation: o.rotation.clone(), scale: o.scale.clone() };
     const mesh = o as Mesh;
     if (!mesh.isMesh) return;
-    const mat = (mesh.material as MeshStandardMaterial).clone(); // each copy fades on its own; the textures stay shared
+    // Each copy fades on its own; the textures stay shared. Rough paper looks the same with the cheap Lambert shading; the wax keeps its shine.
+    const from = mesh.material as MeshStandardMaterial, { name, map, color, side, transparent, opacity, alphaTest } = from;
+    const mat = from.roughness > 0.5 ? new MeshLambertMaterial({ name, map, color, side, transparent, opacity, alphaTest }) : from.clone();
+    mat.forceSinglePass = true; // three draws see-through art with two sides twice, and flat art does not need it
     const painted = mat.transparent; // art with a see-through background
     if (mat.map) mat.map.anisotropy = 4;
     if (painted) { mat.depthWrite = false; mat.alphaTest = 0.02; mat.side = DoubleSide; }

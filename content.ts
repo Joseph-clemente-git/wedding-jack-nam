@@ -95,14 +95,14 @@ export const venue = {
   art: "venues/pavilion",
   map: "https://www.google.com/maps/search/?api=1&query=10.321669383744268,123.9677468675058",
 };
-
+// To change the color of a suit, edit it here. `wear` is the text and `outfit` is the painting.
 // To change the color of a suit, edit it here. `wear` is the text, `outfit` is the painting, and `color` is the circle in the row of wedding colors.
-const bestMan = { wear: "Light beige suit", outfit: "formal/light-beige-suit", color: "#eddecf" };
-const groomsmen = { wear: "Dark blue suit", outfit: "formal/navy-suit", color: "#192444" };
+const bestMan = { wear: "Light beige suit", outfit: "formal/light-beige-suit" };
+const groomsmen = { wear: "Dark blue suit", outfit: "formal/navy-suit" };
 
 // `child: true` paints the outfit smaller than the outfits of the adults.
 export const dressCode = [
-  { group: "Mothers", wear: "Gray formal gown", outfits: ["formal/gray-gown"] },
+  { group: "Parents", wear: "Silver-gray formal gown and suit", outfits: ["formal/gray-gown", "formal/father-gray-suit"] },
   { group: "Principal Sponsors", wear: "Beige formal attire", outfits: ["formal/beige-gown", "formal/khaki-suit"] },
   { group: "Secondary Sponsors", wear: "Any pastel color", outfits: ["formal/lilac-gown", "formal/blue-gown"] },
   { group: "Maid of Honor", wear: "Floral pastel long gown", outfits: ["formal/floral-pink"] },
@@ -111,13 +111,13 @@ export const dressCode = [
   { group: "Groomsmen", wear: groomsmen.wear, outfits: [groomsmen.outfit] },
   { group: "Flower Girls", wear: "Any pastel-colored dress", outfits: ["formal/flower-girl-mint"], child: true },
   { group: "Ring & Bible Bearers", wear: "Dark blue suit", outfits: ["formal/bearer-navy-suit"], child: true },
-  { group: "Guests", wear: "Pastel or floral pastel long gowns", outfits: ["guests/blush-dress", "formal/floral-yellow", "formal/floral-pink"] },
+  { group: "Guests", wear: "Pastel or floral pastel long gowns, or plain pastel polos with dress pants", outfits: ["guests/blush-dress", "guests/sage-polo-khaki-pants", "formal/floral-yellow"] },
 ];
 
 export const dressCodeNote = "As always, we respectfully request no white attire, as this color is reserved for the bride.";
 
-// Silver gray, beige, light beige, blush pink, pastel lavender, powder blue, pastel yellow, mint green, dark navy blue.
-export const palette = ["#afadb5", "#e6bc91", bestMan.color, "#f2aeb4", "#dabde4", "#aec5e6", "#f9e5b2", "#c3dcc0", groomsmen.color];
+// Peach orange, pastel yellow, pink, lavender, sky blue, soft green.
+export const palette = ["#f3b17f", "#f8e4a7", "#f599ae", "#dcbef0", "#a7d2f3", "#cee0b6"];
 
 export const timeline = [
   { time: "2:30 PM", label: "Calling Time", icon: "schedule/clock" },

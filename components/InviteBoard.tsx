@@ -28,7 +28,8 @@ export type Piece = {
   el: HTMLElement | null;
 };
 
-const small = (src: string) => getImageProps({ src, alt: "", width: 640, height: 640 }).props.src;
+/** The 640 px file: next/image gives twice the width that you ask for. */
+const small = (src: string) => getImageProps({ src, alt: "", width: 320, height: 320 }).props.src;
 const piece = (id: string, tall: Spot, wide: Spot, turn: number, ...sheets: Sheet[]): Piece =>
   ({ id, tall, wide, turn, sheets, el: null, state: { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: turn, s: 1 } });
 
